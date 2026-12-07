@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const pdfParse = require('pdf-parse');
 const mammoth = require('mammoth');
+const { extractTextFromPdfBuffer } = require('../services/geminiService');
 
 /**
  * Extract plain text from PDF, DOC, or DOCX files
@@ -15,8 +16,25 @@ async function extractTextFromFile(filePath, originalName) {
   try {
     if (ext === '.pdf') {
       const dataBuffer = fs.readFileSync(filePath);
-      const pdfData = await pdfParse(dataBuffer);
-      return pdfData.text || '';
+      let extractedText = '';
+      try {
+        const pdfData = await pdfParse(dataBuffer);
+        extractedText = (pdfData && pdfData.text) ? pdfData.text.trim() : '';
+      } catch (pdfErr) {
+        console.warn('[fileParser] pdf-parse failed, attempting Gemini multimodal fallback:', pdfErr.message);
+      }
+
+      // If PDF was created by outline/raster print drivers (e.g. Microsoft Print to PDF or scanned PDF),
+      // use Gemini multimodal PDF understanding as fallback
+      if (!extractedText || extractedText.length < 50) {
+        console.log('[fileParser] Sparse/empty text from pdf-parse, invoking Gemini multimodal PDF reader...');
+        const ocrText = await extractTextFromPdfBuffer(dataBuffer);
+        if (ocrText && ocrText.trim().length > extractedText.length) {
+          extractedText = ocrText.trim();
+        }
+      }
+
+      return extractedText;
     } else if (ext === '.docx') {
       const result = await mammoth.extractRawText({ path: filePath });
       return result.value || '';

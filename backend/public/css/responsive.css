@@ -15,12 +15,22 @@
   }
 
   .sidebar {
+    width: 270px !important;
     transform: translateX(-100%);
     box-shadow: var(--shadow-xl);
   }
 
   .sidebar.open {
     transform: translateX(0);
+  }
+
+  .sidebar-toggle-btn,
+  .sidebar-floating-tooltip {
+    display: none !important;
+  }
+
+  .mobile-drawer-close {
+    display: inline-flex;
   }
 
   .mobile-nav-toggle {
@@ -42,6 +52,18 @@
 
   .sidebar-backdrop.active {
     display: block;
+  }
+
+  /* Resume Builder stacks cleanly on tablet & mobile */
+  .builder-layout {
+    flex-direction: column !important;
+  }
+
+  .builder-editor-pane,
+  .builder-preview-pane {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
   }
 }
 

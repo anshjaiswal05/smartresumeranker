@@ -37,6 +37,19 @@
   const initialTheme = getPreferredTheme();
   applyTheme(initialTheme);
 
+  // Restore sidebar collapsed state early to avoid layout shift on navigation
+  try {
+    if (localStorage.getItem('srr_sidebar_collapsed') === 'true') {
+      document.documentElement.classList.add('sidebar-no-transition');
+      document.documentElement.classList.add('sidebar-collapsed');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove('sidebar-no-transition');
+        });
+      });
+    }
+  } catch (e) {}
+
   document.addEventListener('DOMContentLoaded', () => {
     updateToggleButtons(document.documentElement.getAttribute('data-theme') || 'light');
     document.querySelectorAll('.theme-toggle-btn, .btn-theme-toggle').forEach(btn => {

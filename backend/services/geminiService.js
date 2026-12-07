@@ -311,11 +311,54 @@ Difficulty: ${difficulty}`;
   };
 }
 
+/**
+ * Multimodal fallback: extract plain resume text from a scanned or outline-encoded PDF using Gemini
+ */
+async function extractTextFromPdfBuffer(pdfBuffer) {
+  if (!aiClient || !pdfBuffer || pdfBuffer.length === 0) {
+    return '';
+  }
+
+  // Keep inlineData payload safe (< 10MB raw buffer)
+  if (pdfBuffer.length > 10 * 1024 * 1024) {
+    return '';
+  }
+
+  const pdfPart = {
+    inlineData: {
+      data: pdfBuffer.toString('base64'),
+      mimeType: 'application/pdf'
+    }
+  };
+
+  for (const modelName of CANDIDATE_MODELS) {
+    try {
+      const response = await aiClient.models.generateContent({
+        model: modelName,
+        contents: [
+          pdfPart,
+          'Extract and transcribe ALL readable text from this resume PDF accurately in reading order as plain text. Do not add commentary or markdown fences; output only the extracted resume text.'
+        ]
+      });
+
+      if (response && response.text && response.text.trim().length > 0) {
+        return response.text.trim();
+      }
+    } catch (error) {
+      console.warn(`[Gemini PDF OCR] ${modelName} failed:`, (error.message || '').slice(0, 150));
+      continue;
+    }
+  }
+
+  return '';
+}
+
 module.exports = {
   callGemini,
   analyzeResumeSemantic,
   generateCoverLetter,
   generateRecruiterOutreach,
   generateInterviewQuestions,
-  evaluateInterviewAnswer
+  evaluateInterviewAnswer,
+  extractTextFromPdfBuffer
 };

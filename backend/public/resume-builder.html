@@ -19,39 +19,303 @@
       min-width: 0;
     }
     .builder-preview-pane {
-      width: 520px;
+      width: 540px;
+      flex-shrink: 0;
       position: sticky;
       top: 88px;
     }
-    .resume-sheet {
-      background: #ffffff;
-      color: #111827;
-      padding: 36px 32px;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-lg);
-      font-size: 13px;
-      line-height: 1.5;
-      min-height: 720px;
+    .preview-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .resume-name { font-size: 24px; font-weight: 800; color: #111827; margin-bottom: 2px; }
-    .resume-designation { font-size: 14px; font-weight: 600; color: #2563eb; margin-bottom: 8px; }
-    .resume-contacts { font-size: 12px; color: #4b5563; margin-bottom: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
-    .section-heading { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid #2563eb; color: #1e3a8a; margin: 14px 0 8px; padding-bottom: 2px; }
-    .resume-item { margin-bottom: 10px; }
-    .item-header { display: flex; justify-content: space-between; font-weight: 700; color: #111827; }
-    .item-subheader { display: flex; justify-content: space-between; font-size: 12px; color: #4b5563; margin-bottom: 4px; }
-    .item-desc { font-size: 12px; color: #374151; line-height: 1.4; }
-    .res-skill-pill { display: inline-block; background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; border-radius: 4px; padding: 2px 7px; font-size: 11px; margin: 2px; font-weight: 500; }
+    .preview-sheet-frame {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
 
-    /* Template Variations */
-    .template-minimal .section-heading { border-bottom: 1px solid #9ca3af; color: #111827; }
-    .template-minimal .resume-designation { color: #4b5563; }
-    .template-professional .resume-header { text-align: center; }
-    .template-professional .section-heading { border-bottom: 2px solid #0f172a; color: #0f172a; text-align: center; }
-    .template-software-engineer .section-heading { color: #0284c7; border-color: #0284c7; }
-    .template-fresher .section-heading { color: #059669; border-color: #059669; }
-    .template-ats-friendly { font-family: "Courier New", Courier, monospace; }
-    .template-ats-friendly .section-heading { border-bottom: 1px solid #000; color: #000; text-transform: uppercase; }
+    /* Resume Sheet (Always White A4 Surface Regardless of Active App Theme) */
+    .resume-sheet {
+      background: #ffffff !important;
+      color: #111827 !important;
+      color-scheme: light !important;
+      width: 100%;
+      padding: 32px 30px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-lg);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12.5px;
+      line-height: 1.48;
+      min-height: 760px;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .resume-sheet * {
+      box-sizing: border-box;
+    }
+
+    .resume-sheet a {
+      color: #1d4ed8 !important;
+      text-decoration: none;
+    }
+
+    .resume-sheet p,
+    .resume-sheet li,
+    .resume-sheet span,
+    .resume-sheet div {
+      color: inherit;
+    }
+
+    .resume-header {
+      margin-bottom: 14px;
+    }
+    .resume-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111827 !important;
+      margin: 0 0 3px 0;
+      line-height: 1.2;
+    }
+    .resume-designation {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2563eb !important;
+      margin-bottom: 7px;
+    }
+    .resume-contacts {
+      font-size: 11.5px;
+      color: #4b5563 !important;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      align-items: center;
+    }
+    .resume-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .resume-section {
+      margin-top: 13px;
+    }
+    .section-heading {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1.5px solid #2563eb;
+      color: #1e3a8a !important;
+      margin: 0 0 8px 0;
+      padding-bottom: 3px;
+    }
+    .summary-text {
+      font-size: 12px;
+      color: #374151 !important;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .resume-item {
+      margin-bottom: 10px;
+    }
+    .resume-item:last-child {
+      margin-bottom: 0;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: 700;
+      color: #111827 !important;
+      font-size: 12.5px;
+    }
+    .item-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #4b5563 !important;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .item-subheader {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 11.5px;
+      color: #4b5563 !important;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .item-desc {
+      font-size: 11.8px;
+      color: #374151 !important;
+      line-height: 1.45;
+      margin: 2px 0 0 0;
+    }
+    .item-bullets {
+      margin: 3px 0 0 16px;
+      padding: 0;
+      font-size: 11.8px;
+      color: #374151 !important;
+      line-height: 1.45;
+    }
+    .item-bullets li {
+      margin-bottom: 2px;
+    }
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .res-skill-pill {
+      display: inline-block;
+      background: #eff6ff !important;
+      color: #1e40af !important;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .res-inline-skills {
+      font-size: 12px;
+      color: #1f2937 !important;
+      line-height: 1.5;
+    }
+
+    /* Template 1: Modern (Default) */
+    .template-modern .resume-header {
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+    }
+
+    /* Template 2: Professional */
+    .template-professional {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .template-professional .resume-header {
+      text-align: center;
+    }
+    .template-professional .resume-contacts {
+      justify-content: center;
+      border-bottom: 2px solid #0f172a;
+    }
+    .template-professional .resume-designation {
+      color: #334155 !important;
+    }
+    .template-professional .section-heading {
+      border-bottom: 1.5px solid #0f172a;
+      color: #0f172a !important;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .template-professional .res-skill-pill {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1;
+    }
+
+    /* Template 3: Minimal */
+    .template-minimal .resume-designation {
+      color: #4b5563 !important;
+      font-weight: 500;
+    }
+    .template-minimal .resume-contacts {
+      border-bottom: 1px solid #d1d5db;
+    }
+    .template-minimal .section-heading {
+      border-bottom: 1px solid #9ca3af;
+      color: #111827 !important;
+      letter-spacing: 0.8px;
+    }
+    .template-minimal .res-skill-pill {
+      background: #f9fafb !important;
+      color: #111827 !important;
+      border-color: #d1d5db;
+    }
+
+    /* Template 4: Software Engineer */
+    .template-software-engineer .resume-name {
+      color: #0f172a !important;
+    }
+    .template-software-engineer .resume-designation {
+      color: #0284c7 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .template-software-engineer .section-heading {
+      color: #0369a1 !important;
+      border-bottom: 2px solid #0284c7;
+    }
+    .template-software-engineer .res-skill-pill {
+      background: #f0f9ff !important;
+      color: #0369a1 !important;
+      border-color: #bae6fd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+    }
+
+    /* Template 5: Fresher */
+    .template-fresher .resume-header {
+      border-bottom: 2px solid #059669;
+      padding-bottom: 10px;
+    }
+    .template-fresher .resume-contacts {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .template-fresher .resume-designation {
+      color: #059669 !important;
+    }
+    .template-fresher .section-heading {
+      color: #047857 !important;
+      border-bottom: 1.5px solid #10b981;
+    }
+    .template-fresher .res-skill-pill {
+      background: #ecfdf5 !important;
+      color: #065f46 !important;
+      border-color: #a7f3d0;
+    }
+
+    /* Template 6: ATS Friendly */
+    .template-ats-friendly {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000 !important;
+    }
+    .template-ats-friendly .resume-name {
+      color: #000000 !important;
+      font-size: 21px;
+      text-transform: uppercase;
+    }
+    .template-ats-friendly .resume-designation {
+      color: #111111 !important;
+    }
+    .template-ats-friendly .resume-contacts {
+      color: #111111 !important;
+      border-bottom: 1px solid #000000;
+    }
+    .template-ats-friendly a {
+      color: #000000 !important;
+      text-decoration: underline;
+    }
+    .template-ats-friendly .section-heading {
+      border-bottom: 1px solid #000000;
+      color: #000000 !important;
+      text-transform: uppercase;
+    }
 
     .template-choice-btn.active {
       border-color: var(--accent-primary);
@@ -59,6 +323,7 @@
       color: var(--accent-primary);
       font-weight: 700;
     }
+
     .dynamic-entry-card {
       background: var(--bg-tertiary);
       border: 1px solid var(--border-color);
@@ -67,16 +332,162 @@
       margin-bottom: 12px;
     }
 
+    /* Full A4 PDF Preview Modal */
+    .pdf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 9000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .pdf-modal-backdrop.open {
+      display: flex;
+    }
+    .pdf-modal-toolbar {
+      width: 100%;
+      max-width: 840px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-xl);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .pdf-a4-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 32px;
+    }
+    .pdf-a4-paper {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      padding: 14mm 15mm;
+      background: #ffffff !important;
+      color: #111827 !important;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      border-radius: 2px;
+    }
+
+    @media (max-width: 1200px) and (min-width: 1025px) {
+      .builder-preview-pane {
+        width: 450px;
+      }
+    }
+
+    /* Print & Native ATS Vector PDF Output Rules */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm;
+    }
+
     @media print {
-      body * { visibility: hidden; }
-      #resume-preview-document, #resume-preview-document * { visibility: visible; }
+      html,
+      body,
+      html[data-theme="dark"],
+      html[data-theme="dark"] body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        color-scheme: light !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+
+      /* Hide all navigation, editor controls, toolbars, modals, and floating UI */
+      #sidebar-container,
+      .sidebar,
+      .sidebar-backdrop,
+      .topbar,
+      .template-bar-card,
+      .builder-editor-pane,
+      .preview-header-bar,
+      .toast-container,
+      #pdf-preview-modal,
+      .sidebar-floating-tooltip,
+      .sidebar-floating-popover {
+        display: none !important;
+      }
+
+      /* Reset ancestor layout wrappers so preview flows naturally from Page 1 top-left */
+      .app-container,
+      .main-content,
+      .content-body,
+      .builder-layout,
+      .builder-preview-pane,
+      .preview-sheet-frame {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        transform: none !important;
+        background: #ffffff !important;
+      }
+
       #resume-preview-document {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        box-shadow: none;
-        padding: 0;
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        color-scheme: light !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Multi-page Pagination Rules */
+      .resume-header,
+      .section-heading {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .resume-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .resume-section {
+        break-inside: auto;
+      }
+
+      p, li {
+        orphans: 3;
+        widows: 3;
       }
     }
   </style>
@@ -93,23 +504,24 @@
         </div>
         <div class="topbar-right">
           <button class="btn-theme-toggle" id="btn-theme-toggle">🌙 <span class="toggle-text">Dark Mode</span></button>
-          <button id="btn-save-resume" class="btn btn-secondary">💾 Save Resume</button>
-          <button id="btn-download-pdf" class="btn btn-primary">🖨️ Export / Print PDF</button>
+          <button type="button" id="btn-save-resume" class="btn btn-secondary">💾 Save Resume</button>
+          <button type="button" id="btn-preview-pdf" class="btn btn-outline">👁️ PDF Preview</button>
+          <button type="button" id="btn-download-pdf" class="btn btn-primary">📥 Download PDF</button>
         </div>
       </header>
 
       <div class="content-body">
         <!-- Template Selection Bar -->
-        <div class="card" style="margin-bottom:20px;padding:16px;">
+        <div class="card template-bar-card" style="margin-bottom:20px;padding:16px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
             <strong style="font-size:14px;">Select Resume Template:</strong>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm btn-outline template-choice-btn active" data-template="modern">Modern</button>
-              <button class="btn btn-sm btn-outline template-choice-btn" data-template="professional">Professional</button>
-              <button class="btn btn-sm btn-outline template-choice-btn" data-template="minimal">Minimal</button>
-              <button class="btn btn-sm btn-outline template-choice-btn" data-template="software-engineer">Software Engineer</button>
-              <button class="btn btn-sm btn-outline template-choice-btn" data-template="fresher">Fresher</button>
-              <button class="btn btn-sm btn-outline template-choice-btn" data-template="ats-friendly">ATS Friendly</button>
+              <button type="button" class="btn btn-sm btn-outline template-choice-btn active" data-template="modern">Modern</button>
+              <button type="button" class="btn btn-sm btn-outline template-choice-btn" data-template="professional">Professional</button>
+              <button type="button" class="btn btn-sm btn-outline template-choice-btn" data-template="minimal">Minimal</button>
+              <button type="button" class="btn btn-sm btn-outline template-choice-btn" data-template="software-engineer">Software Engineer</button>
+              <button type="button" class="btn btn-sm btn-outline template-choice-btn" data-template="fresher">Fresher</button>
+              <button type="button" class="btn btn-sm btn-outline template-choice-btn" data-template="ats-friendly">ATS Friendly</button>
             </div>
           </div>
         </div>
@@ -124,35 +536,41 @@
               </div>
               <div class="grid-cols-2">
                 <div class="form-group">
-                  <label class="form-label">Full Name</label>
+                  <label class="form-label" for="input-name">Full Name</label>
                   <input type="text" id="input-name" class="form-control" placeholder="Alex Developer">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Designation / Headline</label>
+                  <label class="form-label" for="input-designation">Designation / Headline</label>
                   <input type="text" id="input-designation" class="form-control" placeholder="Senior Full Stack Engineer">
                 </div>
               </div>
               <div class="grid-cols-2">
                 <div class="form-group">
-                  <label class="form-label">Email</label>
+                  <label class="form-label" for="input-email">Email</label>
                   <input type="email" id="input-email" class="form-control" placeholder="alex@example.com">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Phone Number</label>
+                  <label class="form-label" for="input-phone">Phone Number</label>
                   <input type="text" id="input-phone" class="form-control" placeholder="+91 98765 43210">
                 </div>
               </div>
-              <div class="grid-cols-3">
+              <div class="grid-cols-2">
                 <div class="form-group">
-                  <label class="form-label">Address / Location</label>
+                  <label class="form-label" for="input-address">Address / Location</label>
                   <input type="text" id="input-address" class="form-control" placeholder="Bengaluru, India">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">LinkedIn URL</label>
+                  <label class="form-label" for="input-portfolio">Portfolio / Website URL</label>
+                  <input type="url" id="input-portfolio" class="form-control" placeholder="https://yourportfolio.dev">
+                </div>
+              </div>
+              <div class="grid-cols-2">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="input-linkedin">LinkedIn URL</label>
                   <input type="url" id="input-linkedin" class="form-control" placeholder="https://linkedin.com/in/...">
                 </div>
-                <div class="form-group">
-                  <label class="form-label">GitHub URL</label>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="input-github">GitHub URL</label>
                   <input type="url" id="input-github" class="form-control" placeholder="https://github.com/...">
                 </div>
               </div>
@@ -200,19 +618,63 @@
               </div>
               <div id="education-items-container"></div>
             </div>
+
+            <!-- Certifications -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📜 Certifications</h3>
+                <button type="button" id="btn-add-certification" class="btn btn-sm btn-outline">+ Add Certification</button>
+              </div>
+              <div id="certification-items-container"></div>
+            </div>
+
+            <!-- Achievements & Languages -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🏆 Achievements & Languages</h3>
+                <button type="button" id="btn-add-achievement" class="btn btn-sm btn-outline">+ Add Achievement</button>
+              </div>
+              <div id="achievement-items-container"></div>
+              <div class="form-group" style="margin-top:12px;margin-bottom:0;">
+                <label class="form-label" for="input-languages">Languages (comma separated)</label>
+                <input type="text" id="input-languages" class="form-control" placeholder="English (Fluent), Hindi (Native)">
+              </div>
+            </div>
           </div>
 
           <!-- Live Preview Pane -->
           <div class="builder-preview-pane">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span style="font-weight:700;font-size:13px;color:var(--text-muted);text-transform:uppercase;">Live Resume Preview</span>
-              <span class="badge badge-success">Auto-Synced</span>
+            <div class="preview-header-bar">
+              <span style="font-weight:700;font-size:13px;color:var(--text-muted);text-transform:uppercase;">Live A4 Resume Preview</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge badge-success" id="preview-template-badge">Modern Template</span>
+              </div>
             </div>
-            <div id="resume-preview-document"></div>
+            <div class="preview-sheet-frame">
+              <div id="resume-preview-document"></div>
+            </div>
           </div>
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- Exact A4 PDF Preview Modal -->
+  <div id="pdf-preview-modal" class="pdf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="pdf-modal-toolbar">
+      <div>
+        <strong id="pdf-modal-title" style="font-size:15px;">A4 PDF Print Preview</strong>
+        <span id="pdf-page-estimate" class="badge badge-primary" style="margin-left:8px;">A4 Portrait</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" id="btn-modal-print-pdf" class="btn btn-outline btn-sm">🖨️ Print</button>
+        <button type="button" id="btn-modal-download-pdf" class="btn btn-primary btn-sm">📥 Download PDF</button>
+        <button type="button" id="btn-close-pdf-modal" class="btn btn-secondary btn-sm">✕ Close</button>
+      </div>
+    </div>
+    <div class="pdf-a4-stage">
+      <div id="pdf-modal-sheet-mount" class="pdf-a4-paper"></div>
+    </div>
   </div>
 
   <div id="toast-container" class="toast-container"></div>
@@ -221,6 +683,7 @@
   <script src="js/theme.js"></script>
   <script src="js/api.js"></script>
   <script src="js/navigation.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
   <script src="js/resume-builder.js"></script>
 </body>
 </html>
